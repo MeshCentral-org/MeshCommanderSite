@@ -1,152 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MeshCommander - Intel AMT Management Tool</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #0d47a1, #42a5f5);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            padding: 2rem;
-        }
-        .container {
-            max-width: 720px;
-            width: 100%;
-        }
-        h1 {
-            color: #ffffff;
-            font-size: 3rem;
-            text-align: center;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-            margin-bottom: 1.5rem;
-        }
-        .card {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 12px;
-            padding: 2rem 2.5rem;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-            color: #333;
-            line-height: 1.6;
-        }
-        .card p {
-            margin-bottom: 1rem;
-        }
-        h2 {
-            font-size: 1.3rem;
-            color: #0d47a1;
-            margin: 1.5rem 0 0.75rem;
-        }
-        .downloads {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 0.5rem;
-        }
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #0d47a1, #1565c0);
-            color: #fff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: transform 0.15s, box-shadow 0.15s;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-        }
-        .btn small {
-            display: block;
-            font-weight: 400;
-            opacity: 0.85;
-            margin-top: 0.2rem;
-        }
-        pre {
-            background: #1e1e1e;
-            color: #d4d4d4;
-            padding: 1rem 1.25rem;
-            border-radius: 8px;
-            overflow-x: auto;
-            font-size: 0.9rem;
-            line-height: 1.5;
-            margin-top: 0.5rem;
-        }
-        a.link {
-            color: #0d47a1;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        a.link:hover {
-            text-decoration: underline;
-        }
-        .video-wrap {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 8px;
-            margin-top: 0.5rem;
-        }
-        .video-wrap iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-            border-radius: 8px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeshCommander - Intel AMT Management Tool</title>
+<meta name="description" content="MeshCommander is an open source tool for remotely managing computers with Intel AMT, even when the operating system is unresponsive or powered off.">
+<meta name="theme-color" content="#04305f">
+<link rel="canonical" href="https://meshcommander.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MeshCommander">
+<meta property="og:description" content="Open source remote management for computers with Intel AMT.">
+<meta property="og:url" content="https://meshcommander.com/">
+<meta property="og:image" content="https://meshcommander.com/Images/MeshCommander-1.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304305f'/%3E%3Cg fill='%23a9c6e6'%3E%3Ccircle cx='12' cy='19' r='7'/%3E%3Ccircle cx='22' cy='12' r='5'/%3E%3Ccircle cx='24' cy='22' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root {
+    color-scheme: light;
+    --navy: #04305f;
+    --deep: #02203f;
+    --blue: #0b5cad;
+    --sky: #dbe9f8;
+    --ink: #0c1f33;
+    --soft: #47596c;
+    --line: #c9d6e4;
+    --online: #4be07b;
+}
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+    background: #fff;
+    color: var(--ink);
+    font: 17px/1.6 Archivo, Arial, Helvetica, sans-serif;
+    overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--online); outline-offset: 3px; border-radius: 4px; }
+h1, h2 { font-weight: 750; font-stretch: 110%; line-height: 1.07; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(36px, 4.6vw, 58px); }
+h2 { font-size: clamp(29px, 3.4vw, 42px); }
+h3 { font-size: 20px; line-height: 1.3; }
+.band { padding: clamp(56px, 7vw, 104px) max(5vw, 20px); }
+.wrap { max-width: 1200px; margin-inline: auto; }
+.lead { color: var(--soft); text-wrap: pretty; max-width: 62ch; margin-top: 16px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 9; background: #fff; padding: 10px 16px; }
+
+/* Buttons */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 50px; padding: 10px 22px; border-radius: 8px;
+    font-weight: 650; text-decoration: none; transition: background .15s;
+}
+.go { background: var(--online); color: #03240f; }
+.go:hover { background: #7bf0a0; }
+.ghost { color: #fff; border: 1.5px solid #7fa6cf; }
+.ghost:hover { background: #ffffff1c; }
+.solid { background: var(--blue); color: #fff; }
+.solid:hover { background: var(--navy); }
+
+/* Header and hero */
+.hero { position: relative; overflow: hidden; background: linear-gradient(160deg, #06427f, var(--navy) 45%, var(--deep)); color: #fff; }
+.mesh { position: absolute; right: -90px; top: -40px; width: min(980px, 100%); height: auto; }
+header { position: relative; padding: 18px max(5vw, 20px); }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
+header a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.brand { font-weight: 750; font-stretch: 110%; font-size: 21px; letter-spacing: -.01em; }
+nav { display: flex; gap: 26px; }
+nav a:hover { text-decoration: underline; }
+.intro { position: relative; padding: clamp(32px, 5vw, 76px) max(5vw, 20px) clamp(56px, 7vw, 100px); }
+.intro .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+.intro p { color: #d5e4f4; font-size: 18px; margin-top: 20px; max-width: 52ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.intro .note { font-size: 15px; color: #b4cde7; margin-top: 16px; }
+.shot { border-radius: 8px; box-shadow: 0 30px 70px #000a1c99; }
+
+/* Features */
+.features .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 80px); }
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+dl div { padding: 20px 0; border-top: 1px solid var(--line); }
+dt { font-weight: 700; font-size: 19px; }
+dd { color: var(--soft); }
+
+/* Downloads */
+.get { background: var(--sky); }
+.options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+.options article { background: #fff; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; }
+.options p { color: var(--soft); margin: 8px 0 24px; }
+.options .btn { margin-top: auto; }
+.options small { display: block; font-size: 14px; color: var(--soft); margin-top: 12px; overflow-wrap: anywhere; }
+.code { margin-top: auto; background: var(--deep); color: #e4effa; border-radius: 8px; }
+.code pre { overflow-x: auto; padding: 16px 16px 4px; font: 14px/1.7 ui-monospace, Consolas, Menlo, monospace; }
+.code button { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--online); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+
+/* Firmware */
+.firmware .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
+.firmware p + p { margin-top: 12px; }
+
+/* Video */
+.video { background: var(--navy); color: #fff; }
+.video .wrap { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: var(--deep); }
+.video .lead { color: #d5e4f4; }
+
+footer { background: var(--deep); color: #b4cde7; padding: 36px max(5vw, 20px); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+footer a { color: #fff; }
+
+@media (max-width: 960px) {
+    .intro .wrap, .features .wrap, .firmware .wrap, .video .wrap, .options { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 960px) {
+    .mesh { width: 560px; max-width: none; right: -190px; top: -50px; }
+    .low { display: none; }
+}
+@media (max-width: 560px) {
+    .code pre { font-size: 13px; }
+    nav { gap: 20px; font-size: 16px; }
+    dl { grid-template-columns: minmax(0, 1fr); }
+    .actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>MeshCommander</h1>
-        <div class="card">
-            <p>MeshCommander is an open source tool for remotely managing computers equipped with <strong>Intel&reg; AMT (Active Management Technology)</strong>. It provides a powerful web-based interface for hardware-level remote control, even when the operating system is unresponsive or powered off.</p>
+<a class="skip" href="#main">Skip to content</a>
 
-            <h2>Downloads</h2>
-            <p>MeshCommander is available in two versions for Windows:</p>
-            <div class="downloads">
-                <a class="btn" href="Releases/MeshCommander-0.9.7.msi">
-                    Windows Installer
-                    <small>MeshCommander-0.9.7.msi</small>
-                </a>
-                <a class="btn" href="Releases/MeshCommanderFirmware-0.9.5.exe">
-                    Firmware Loader
-                    <small>MeshCommanderFirmware-0.9.5.exe</small>
-                </a>
+<div class="hero">
+    <!-- Mesh of spheres, after the artwork in the MeshCommander title bar -->
+    <svg class="mesh" viewBox="0 0 980 760" aria-hidden="true">
+        <defs>
+            <radialGradient id="ball" cx=".36" cy=".28" r=".8">
+                <stop offset="0" stop-color="#6f9fd0"/>
+                <stop offset=".5" stop-color="#2a639d"/>
+                <stop offset="1" stop-color="#0a3869"/>
+            </radialGradient>
+        </defs>
+        <g fill="url(#ball)">
+            <circle cx="420" cy="118" r="34"/>
+            <circle cx="482" cy="92" r="46"/>
+            <circle cx="560" cy="118" r="38"/>
+            <circle cx="650" cy="176" r="78"/>
+            <circle cx="770" cy="120" r="62"/>
+            <circle cx="850" cy="54" r="44"/>
+            <circle cx="872" cy="210" r="96"/>
+        </g>
+        <g class="low" fill="url(#ball)">
+            <circle cx="300" cy="610" r="30"/>
+            <circle cx="362" cy="640" r="48"/>
+            <circle cx="470" cy="650" r="74"/>
+            <circle cx="900" cy="600" r="110"/>
+        </g>
+    </svg>
+
+    <header>
+        <div class="wrap">
+            <a class="brand" href="/">MeshCommander</a>
+            <nav aria-label="Main">
+                <a href="#features">Features</a>
+                <a href="#download">Download</a>
+                <a href="https://github.com/MeshCentral-org/MeshCommander" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="intro">
+        <div class="wrap">
+            <div>
+                <h1>Manage Intel&reg; AMT computers remotely</h1>
+                <p>MeshCommander is an open source tool with hardware-level remote control, so you can reach a computer even when its operating system is unresponsive or powered off.</p>
+                <div class="actions">
+                    <a class="btn go" href="Releases/MeshCommander-0.9.7.msi">Download for Windows</a>
+                    <a class="btn ghost" href="#download">Other ways to install</a>
+                </div>
+                <p class="note">Version 0.9.7, 34 MB installer</p>
             </div>
-            <p style="margin-top:0.75rem;font-size:0.9rem;color:#555;">The <strong>MSI Installer</strong> installs MeshCommander as a standard Windows application. The <strong>Firmware Loader</strong> loads MeshCommander directly into the Intel AMT firmware flash, making it accessible from the AMT web interface.</p>
-
-            <h2>Install via NPM</h2>
-            <p>MeshCommander can also be installed on other platforms using NPM:</p>
-            <pre>mkdir meshcommander
-cd meshcommander
-npm install meshcommander
-node node_modules\meshcommander</pre>
-
-            <h2>Introduction Video</h2>
-            <div class="video-wrap">
-                <iframe src="https://www.youtube.com/embed/k7xVkZSVY0E" title="MeshCommander Introduction" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            <p style="margin-top:0.75rem;">Watch the full <a class="link" href="https://www.youtube.com/watch?v=k7xVkZSVY0E&list=PLWeHC-v5uwvu5ZlDiODkyvYSjgHasfjXR" target="_blank" rel="noopener">MeshCommander video playlist</a> on YouTube for more tutorials and demos.</p>
-
-            <h2>Source Code</h2>
-            <p>MeshCommander is open source on GitHub: <a class="link" href="https://github.com/Ylianst/MeshCommander" target="_blank" rel="noopener">github.com/Ylianst/MeshCommander</a></p>
+            <img class="shot" src="Images/MeshCommander-1.png" width="972" height="699" alt="MeshCommander window listing Intel AMT computers, with connection details for the selected machine">
         </div>
     </div>
+</div>
+
+<main id="main">
+    <section class="band features" id="features">
+        <div class="wrap">
+            <div>
+                <h2>Control below the operating system</h2>
+                <p class="lead">Intel AMT (Active Management Technology) is built into the hardware of supported computers. MeshCommander puts its main tools in one interface. What you can use depends on the computer's AMT version and setup.</p>
+            </div>
+            <dl>
+                <div><dt>Remote desktop</dt><dd>See and control the screen with hardware KVM.</dd></div>
+                <div><dt>Power actions</dt><dd>Turn a computer on, off or restart it remotely.</dd></div>
+                <div><dt>Disk redirection</dt><dd>Mount an .iso or .img file from your computer over IDE-R.</dd></div>
+                <div><dt>Serial-over-LAN</dt><dd>Open a text terminal to the machine.</dd></div>
+                <div><dt>Hardware and logs</dt><dd>Read hardware information, the event log and the audit log.</dd></div>
+                <div><dt>Network and security</dt><dd>Manage network settings, TLS, user accounts and System Defense.</dd></div>
+                <div><dt>Wake alarms</dt><dd>Schedule when a computer powers up.</dd></div>
+                <div><dt>Scripts and WSMAN</dt><dd>Automate tasks in the script editor and browse WSMAN directly.</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="band get" id="download">
+        <div class="wrap">
+            <h2>Get MeshCommander</h2>
+            <div class="options">
+                <article>
+                    <h3>Windows installer</h3>
+                    <p>Installs MeshCommander as a standard Windows application. The right choice for most people.</p>
+                    <a class="btn solid" href="Releases/MeshCommander-0.9.7.msi">Download installer</a>
+                    <small>MeshCommander-0.9.7.msi, 34 MB</small>
+                </article>
+                <article>
+                    <h3>Firmware loader</h3>
+                    <p>A Windows tool that loads MeshCommander into the Intel AMT firmware flash, so you can open it from the AMT web interface.</p>
+                    <a class="btn solid" href="Releases/MeshCommanderFirmware-0.9.5.exe">Download loader</a>
+                    <small>MeshCommanderFirmware-0.9.5.exe, 3.9 MB</small>
+                </article>
+                <article>
+                    <h3>NPM, for other platforms</h3>
+                    <p>Runs on Linux, macOS and Windows with Node.js. Once started, open <a href="http://localhost:3000">localhost:3000</a>.</p>
+                    <div class="code">
+                        <pre id="npm" tabindex="0" aria-label="Install commands">mkdir meshcommander
+cd meshcommander
+npm install meshcommander
+node node_modules/meshcommander</pre>
+                        <button type="button" id="copy" aria-live="polite">Copy commands</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="band firmware">
+        <div class="wrap">
+            <div>
+                <h2>Or run it from the computer itself</h2>
+                <p class="lead">The firmware loader can replace the default Intel AMT web page with MeshCommander. You then browse to the computer and have remote desktop and disk redirection with no extra tools.</p>
+                <p class="lead">The change is reversible.</p>
+            </div>
+            <a href="Images/MeshCommander-Firmware1.png" aria-label="Open the firmware diagram at full size">
+                <img src="Images/MeshCommander-Firmware1.png" width="996" height="498" loading="lazy" alt="Diagram: the firmware loader writes MeshCommander to an Intel AMT computer, a browser loads it from there, then manages the computer over WSMAN, KVM and IDE-R">
+            </a>
+        </div>
+    </section>
+
+    <section class="band video">
+        <div class="wrap">
+            <iframe src="https://www.youtube-nocookie.com/embed/k7xVkZSVY0E" title="MeshCommander introduction" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div>
+                <h2>Watch the introduction</h2>
+                <p class="lead">The full playlist has more tutorials and demos.</p>
+                <div class="actions">
+                    <a class="btn ghost" href="https://www.youtube.com/watch?v=k7xVkZSVY0E&amp;list=PLWeHC-v5uwvu5ZlDiODkyvYSjgHasfjXR" target="_blank" rel="noopener">Open the playlist</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <span>MeshCommander is open source. Get the code at <a href="https://github.com/MeshCentral-org/MeshCommander" target="_blank" rel="noopener">github.com/MeshCentral-org/MeshCommander</a></span>
+        <span>Intel is a trademark of Intel Corporation.</span>
+    </div>
+</footer>
+
+<script>
+document.getElementById('copy').addEventListener('click', async (e) => {
+    const button = e.currentTarget, pre = document.getElementById('npm');
+    try {
+        await navigator.clipboard.writeText(pre.textContent);
+        button.textContent = 'Copied';
+    } catch {
+        getSelection().selectAllChildren(pre);
+        button.textContent = 'Selected, press Ctrl+C or Cmd+C';
+    }
+    setTimeout(() => { button.textContent = 'Copy commands'; }, 2500);
+});
+</script>
 </body>
 </html>
